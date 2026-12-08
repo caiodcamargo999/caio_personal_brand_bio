@@ -45,7 +45,7 @@ export function BackgroundImageTexture({
           }}
         />
       )}
-      {children && <div className="relative">{children}</div>}
+      {children && <div className="relative w-full max-w-full min-w-0">{children}</div>}
     </div>
   )
 }

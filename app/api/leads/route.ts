@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getGoogleAuth, GoogleSheetsService } from '@/lib/google-services';
 
 export async function POST(request: NextRequest) {
   try {
@@ -31,19 +30,6 @@ export async function POST(request: NextRequest) {
       email,
       whatsapp,
     };
-
-    // Google Sheets Integration (Non-blocking)
-    try {
-      const auth = await getGoogleAuth();
-      const sheets = new GoogleSheetsService(auth);
-      await sheets.appendLeadData(sanitizedBody);
-    } catch (sheetsError: any) {
-      console.error('❌ Failed to append to Google Sheets:', sheetsError.message);
-      if (sheetsError.response?.data) {
-        console.error('❌ Google Sheets API Error Details:', JSON.stringify(sheetsError.response.data, null, 2));
-      }
-      // We continue to Trello even if Sheets fails
-    }
 
     // Trello Integration
     try {
@@ -155,39 +141,6 @@ ${source ? `**Origem:** ${source}\n` : ''}${bookingDetails ? `**Data do Booking:
     console.error('Unexpected error in leads API:', error);
     return NextResponse.json(
       { success: false, message: 'Internal Server Error' },
-      { status: 500 }
-    );
-  }
-}
-
-export async function PUT(request: NextRequest) {
-  try {
-    const body = await request.json();
-
-    // Simple validation
-    if (!body || typeof body !== 'object') {
-      return NextResponse.json(
-        { success: false, message: 'Invalid request body' },
-        { status: 400 }
-      );
-    }
-
-    if (!body.email) {
-      return NextResponse.json(
-        { success: false, message: 'Email is required for updates' },
-        { status: 400 }
-      );
-    }
-
-    const auth = await getGoogleAuth();
-    const sheets = new GoogleSheetsService(auth);
-    await sheets.updateLeadData(0, body);
-
-    return NextResponse.json({ success: true });
-  } catch (error: any) {
-    console.error('Error updating lead in Sheets:', error);
-    return NextResponse.json(
-      { success: false, message: 'Failed to update Google Sheets' },
       { status: 500 }
     );
   }

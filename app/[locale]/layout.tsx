@@ -129,6 +129,7 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
 
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { UnicornBackground } from "@/components/UnicornBackground";
+import { RarityCursor, ScrollProgressBar } from "@/components/motion/rarity-motion-suite";
 
 // Generate static params for all locales
 export function generateStaticParams() {
@@ -158,6 +159,8 @@ export default async function LocaleLayout({
       <body className="min-h-screen min-h-[100dvh] text-foreground antialiased font-sans w-full max-w-[100vw]">
         <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
           <I18nProvider initialLocale={locale}>
+            <RarityCursor />
+            <ScrollProgressBar />
             <UnicornBackground />
             <div className="relative z-10">
               {children}

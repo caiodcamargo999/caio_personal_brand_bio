@@ -90,18 +90,17 @@ export function Typewriter({
   }, [cursor])
 
   return (
-    <div className="inline-block align-middle">
+    <span className="inline-flex items-baseline justify-center">
       <span className={className}>
-        {displayText}
-        {cursor && (
-          <span
-            className="ml-1 transition-opacity duration-75"
-            style={{ opacity: showCursor ? 1 : 0 }}
-          >
-            {cursorChar}
-          </span>
-        )}
+        {displayText || "\u200B"}
       </span>
-    </div>
+      {cursor && (
+        <span
+          aria-hidden="true"
+          className="inline-block w-[3px] sm:w-[4px] h-[0.82em] ml-1.5 rounded-full bg-[#1EE6B4] shadow-[0_0_12px_rgba(30,230,180,0.85)] align-[-0.06em] transition-opacity duration-100"
+          style={{ opacity: showCursor ? 1 : 0 }}
+        />
+      )}
+    </span>
   )
 }

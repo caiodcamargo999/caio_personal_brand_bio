@@ -47,8 +47,8 @@ export function CircuitBoard({
   gridSize = 20,
   showGrid = true,
   gridColor = "rgba(255, 255, 255, 0.05)",
-  traceColor = "rgba(255, 75, 23, 0.4)",
-  pulseColor = "#ffffff",
+  traceColor = "rgba(158, 63, 253, 0.42)",
+  pulseColor = "#1EE6B4",
   nodeColor = "rgba(255, 255, 255, 0.9)",
   pulseSpeed = 2.5,
   traceWidth = 2,
@@ -153,8 +153,9 @@ export function CircuitBoard({
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.8, delay: i * 0.15 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, delay: i * 0.14, ease: [0.16, 1, 0.3, 1] }}
               />
 
               {/* Animated Light Pulse */}
@@ -203,7 +204,7 @@ export function CircuitBoard({
                 height={size + 4}
                 rx={10}
                 fill="none"
-                stroke="rgba(255, 75, 23, 0.2)"
+                stroke="rgba(158, 63, 253, 0.35)"
                 strokeWidth="1"
               />
 
@@ -214,8 +215,8 @@ export function CircuitBoard({
                 width={size}
                 height={size}
                 rx={8}
-                fill="#0e0e0e"
-                stroke="rgba(255, 255, 255, 0.2)"
+                fill="#12111d"
+                stroke="rgba(158, 63, 253, 0.45)"
                 strokeWidth="1.5"
               />
 

@@ -28,38 +28,55 @@
   }
 
   .dark {
-    --background: #090909;
+    --background: #0b0b10;
     --foreground: #fafafa;
-    --card: #0d0d0d;
+    --card: #111019;
     --card-foreground: #fafafa;
-    --popover: #0d0d0d;
+    --popover: #111019;
     --popover-foreground: #fafafa;
-    --primary: #fafafa;
-    --primary-foreground: #090909;
-    --secondary: #171717;
+    --primary: #9e3ffd;
+    --primary-foreground: #ffffff;
+    --secondary: #141320;
     --secondary-foreground: #fafafa;
-    --muted: #171717;
-    --muted-foreground: #a1a1a1;
-    --accent: #ff4b17;
+    --muted: #141320;
+    --muted-foreground: #a1a1aa;
+    --accent: #9e3ffd;
+    --accent-2: #1ee6b4;
     --accent-foreground: #fafafa;
-    --destructive: #7f1d1d;
+    --destructive: #ff453a;
     --destructive-foreground: #fafafa;
     --border: rgba(255, 255, 255, 0.08);
     --input: rgba(255, 255, 255, 0.08);
-    --ring: #ff4b17;
-    --card-border: rgba(255, 255, 255, 0.08);
+    --ring: #9e3ffd;
+    --card-border: rgba(255, 255, 255, 0.09);
+
+    /* Rarity Motion & Editorial Scale Tokens */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+    --accent-grad: linear-gradient(95deg, #9e3ffd 0%, #7b46ff 55%, #1ee6b4 100%);
   }
 }
 
 @layer utilities {
   .darkroom-glow {
-    background: radial-gradient(circle at 50% 50%, rgba(255, 75, 23, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle at 50% 50%, rgba(158, 63, 253, 0.14) 0%, transparent 70%);
   }
   .darkroom-tag {
-    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400 bg-white/[0.04] border border-white/[0.08] px-2.5 py-1 rounded-full backdrop-blur-md;
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300 bg-white/[0.04] border border-white/[0.09] px-3 py-1 rounded-full backdrop-blur-md;
   }
   .darkroom-badge {
     @apply font-mono text-xs uppercase tracking-widest text-zinc-300;
+  }
+  .rarity-gradient-text {
+    background: linear-gradient(95deg, #ffffff 0%, #e9d5ff 45%, #1ee6b4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
   }
 }
 
@@ -106,9 +123,9 @@ html {
   }
 }
 
-/* Ensure touch targets are at least 44px (Apple HIG) */
+/* Ensure primary interactive targets stay accessible without bloating compact nav controls */
 @media (pointer: coarse) {
-  button, a, [role="button"], input, select, textarea {
+  input, select, textarea {
     min-height: 44px;
   }
 }
@@ -169,6 +186,12 @@ input, textarea, select, button, .font-sans, [role="dialog"] * {
   font-family: var(--font-sans), system-ui, sans-serif !important;
 }
 
+.font-mono,
+button .font-mono,
+a .font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace !important;
+}
+
 /* iPhone safe area for fixed/sticky elements */
 .safe-area-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -186,5 +209,273 @@ input, textarea, select, button, .font-sans, [role="dialog"] * {
   body {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+}
+
+/* =========================================================================
+   RARITY WEB DESIGNER — MOTION TOKENS, GRID CARDS, PILLS & CUSTOM CURSOR
+   ========================================================================= */
+
+@keyframes rarityFlowRun {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes rarityDrift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rarityBob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-rarity-drift {
+  animation: rarityDrift 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-rarity-flow {
+  animation: rarityFlowRun 1.6s linear infinite;
+}
+
+.animate-rarity-bob {
+  animation: rarityBob 2.6s ease-in-out infinite;
+}
+
+@layer components {
+  /* Illuminated Architectural Grid-Cell Card */
+  .rarity-grid-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    --cell: 44px;
+    --gl: rgba(255, 255, 255, 0.065);
+    --fill: rgba(158, 63, 253, 0.14);
+    --fill-2: rgba(30, 230, 180, 0.08);
+  }
+
+  .rarity-grid-card::before,
+  .rarity-grid-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .rarity-grid-card::before {
+    background-image:
+      linear-gradient(var(--fill), var(--fill)),
+      linear-gradient(var(--fill-2), var(--fill-2)),
+      linear-gradient(var(--fill), var(--fill)),
+      linear-gradient(var(--fill-2), var(--fill-2)),
+      linear-gradient(var(--fill), var(--fill)),
+      linear-gradient(to right, var(--gl) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--gl) 1px, transparent 1px);
+    background-size: var(--cell) var(--cell);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+    background-position:
+      right calc(var(--cell) * 2) top 0,
+      right calc(var(--cell) * 5) top var(--cell),
+      right var(--cell) top calc(var(--cell) * 2),
+      right calc(var(--cell) * 4) top calc(var(--cell) * 4),
+      right 0 top calc(var(--cell) * 6),
+      right 0 top 0,
+      right 0 top 0;
+    mask-image: linear-gradient(to left, #000 8%, transparent 58%);
+    -webkit-mask-image: linear-gradient(to left, #000 8%, transparent 58%);
+  }
+
+  .rarity-grid-card::after {
+    background: radial-gradient(460px 340px at 100% 0%, rgba(158, 63, 253, 0.16), transparent 72%);
+  }
+
+  /* Magnetic Rotating-Arrow Action Pill */
+  .rarity-action-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 6px 6px 22px;
+    border-radius: 9999px;
+    background: linear-gradient(95deg, #9e3ffd 0%, #7b46ff 58%, #b266ff 100%);
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 28px rgba(158, 63, 253, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+
+  .rarity-action-pill:hover {
+    box-shadow: 0 0 44px rgba(158, 63, 253, 0.78), 0 10px 30px -8px rgba(158, 63, 253, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .rarity-action-pill:active {
+    transform: scale(0.97);
+  }
+
+  .rarity-action-pill__ico {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    background: #0d0b1a;
+    color: #1ee6b4;
+    flex-shrink: 0;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  }
+
+  .rarity-action-pill:hover .rarity-action-pill__ico {
+    transform: rotate(-45deg);
+  }
+
+  /* Secondary Obsidian Glass Pill */
+  .rarity-ghost-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 6px 6px 22px;
+    border-radius: 9999px;
+    background: rgba(20, 19, 32, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: #f4f4f5;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease,
+                background-color 0.3s ease,
+                box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+
+  .rarity-ghost-pill:hover {
+    border-color: rgba(158, 63, 253, 0.55);
+    background: rgba(28, 25, 44, 0.9);
+    box-shadow: 0 0 28px rgba(158, 63, 253, 0.22), 0 12px 32px -12px rgba(0, 0, 0, 0.9);
+    transform: translateY(-2px);
+  }
+
+  .rarity-ghost-pill:active {
+    transform: scale(0.97);
+  }
+
+  .rarity-ghost-pill__ico {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #e4e4e7;
+    flex-shrink: 0;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease, background-color 0.3s ease;
+  }
+
+  .rarity-ghost-pill:hover .rarity-ghost-pill__ico {
+    transform: translate(1px, -1px) scale(1.06);
+    color: #1ee6b4;
+    background: rgba(158, 63, 253, 0.22);
+  }
+}
+
+/* Custom Precision Brand Cursor (Desktop mouse only) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-rarity-cursor,
+  html.has-rarity-cursor * {
+    cursor: none !important;
+  }
+}
+
+.rarity-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  color: #9e3ffd;
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+  will-change: transform;
+}
+
+.rarity-cursor.is-on {
+  opacity: 1;
+}
+
+.rarity-cursor svg {
+  width: 28px;
+  height: 28px;
+  margin: -4px 0 0 -4px;
+  transform-origin: 5px 5px;
+  fill: rgba(11, 11, 16, 0.72);
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(158, 63, 253, 0.65));
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), fill 0.2s ease;
+}
+
+.rarity-cursor.is-link svg {
+  transform: scale(1.18) rotate(-8deg);
+  fill: currentColor;
+}
+
+.rarity-cursor.is-down svg {
+  transform: scale(0.84);
+}
+
+.rarity-cursor.is-on-purple {
+  color: #1ee6b4;
+}
+
+.rarity-cursor.is-on-purple svg {
+  filter: drop-shadow(0 0 10px rgba(30, 230, 180, 0.7));
+}
+
+.rarity-cursor.is-on-light {
+  color: #16163f;
+}
+
+/* Accessibility: Reduced Motion Guardrails */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rarity-drift,
+  .animate-rarity-flow,
+  .animate-rarity-bob,
+  .animate-marquee,
+  .animate-ping {
+    animation: none !important;
+  }
+  .rarity-action-pill,
+  .rarity-ghost-pill {
+    transition: none !important;
   }
 }

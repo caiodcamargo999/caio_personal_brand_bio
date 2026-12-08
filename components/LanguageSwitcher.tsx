@@ -41,36 +41,41 @@ export function LanguageSwitcher() {
         <Button
           variant="outline"
           size="sm"
-          className="h-9 w-auto px-3 py-2 bg-background backdrop-blur-sm hover:bg-accent hover:text-accent-foreground transition-all duration-200 rounded-md"
+          className="h-7 sm:h-8 w-auto px-2.5 bg-white/[0.05] border-white/[0.1] hover:border-[#9E3FFD]/50 hover:bg-white/[0.09] text-zinc-200 hover:text-white transition-all duration-300 rounded-full"
         >
-          <Globe className="h-4 w-4 mr-2" />
-          <span className="hidden sm:inline text-sm font-medium">
+          <Globe className="h-3.5 w-3.5 mr-1.5 text-zinc-400 shrink-0" />
+          <span className="hidden sm:inline text-xs font-medium tracking-wide">
             {currentLanguage.flag} {currentLanguage.name}
           </span>
-          <span className="sm:hidden text-sm font-medium">
+          <span className="sm:hidden text-xs font-medium">
             {currentLanguage.flag}
           </span>
-          <ChevronDown className="h-3 w-3 ml-1 transition-transform duration-200" />
+          <ChevronDown
+            className={`h-3 w-3 ml-1 text-zinc-400 transition-transform duration-300 shrink-0 ${
+              isOpen ? "rotate-180 text-[#1EE6B4]" : ""
+            }`}
+          />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="w-48 bg-background border-border rounded-md shadow-lg"
+        sideOffset={10}
+        className="w-44 bg-[#11101a]/95 backdrop-blur-xl border border-white/[0.12] rounded-xl p-1 shadow-2xl shadow-black/90"
       >
         {languages.map((language) => (
           <DropdownMenuItem
             key={language.code}
             onClick={() => handleLanguageChange(language.code)}
-            className={`flex items-center px-3 py-2 cursor-pointer transition-colors duration-150 ${
+            className={`flex items-center px-3 py-2 rounded-lg cursor-pointer transition-colors duration-200 ${
               locale === language.code
-                ? "bg-accent text-accent-foreground font-semibold"
-                : "text-muted-foreground hover:text-accent-foreground hover:bg-accent"
+                ? "bg-[#9E3FFD]/20 text-white font-semibold"
+                : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
             }`}
           >
-            <span className="text-lg mr-3">{language.flag}</span>
-            <span className="font-medium">{language.name}</span>
+            <span className="text-base mr-2.5">{language.flag}</span>
+            <span className="text-xs sm:text-sm font-medium">{language.name}</span>
             {locale === language.code && (
-              <span className="ml-auto text-primary text-xs">✓</span>
+              <span className="ml-auto text-[#1EE6B4] text-xs font-bold">✓</span>
             )}
           </DropdownMenuItem>
         ))}

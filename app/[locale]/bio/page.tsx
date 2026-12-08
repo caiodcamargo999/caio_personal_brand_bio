@@ -2,163 +2,146 @@
 
 import Image from "next/image";
 import photo from "/caio-profile-2026.jpg";
-import { motion } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
-import { useRouter, usePathname } from "next/navigation";
-import { useState } from "react";
 import { LinkedInLogo } from "@/components/icons/LinkedInLogo";
 import { InstagramLogo } from "@/components/icons/InstagramLogo";
 import { XLogo } from "@/components/icons/XLogo";
-import { BrainIcon } from "@/components/icons/BrainIcon";
-import { PhoneChartIcon } from "@/components/icons/PhoneChartIcon";
-import { Button } from "@/components/ui/button";
-import { HighlightedTitle } from "@/components/ui/highlighted-title";
-import { NeuralButton } from "@/components/ui/neural-button";
-import { Card, CardContent } from "@/components/ui/card";
-
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { LeadCaptureModal } from "@/components/LeadCaptureModal";
+import {
+	HeroBlurReveal,
+	RaritySpotlightCard,
+} from "@/components/motion/rarity-motion-suite";
 
 export default function BioPage() {
 	const { t, locale } = useI18n();
-	const router = useRouter();
-	const pathname = usePathname();
-	const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
-
-
-
-	const listVariants = {
-		hidden: { opacity: 0 },
-		show: {
-			opacity: 1,
-			transition: { staggerChildren: 0.14 }
-		}
-	};
-
-	const itemVariants = {
-		hidden: { opacity: 0, y: 12 },
-		show: { opacity: 1, y: 0, transition: { duration: 0.45 } }
-	};
 
 	return (
-		<main className="relative z-10 mx-auto max-w-[720px] w-full px-4 py-4 sm:py-6 md:py-8 lg:py-12">
+		<main className="relative z-10 mx-auto max-w-[720px] w-full px-4 py-6 sm:py-8 md:py-10 lg:py-14">
 			{/* Language Switcher - Top Right */}
-			<div className="absolute top-3 right-3 sm:top-4 sm:right-4 md:top-6 md:right-6 lg:top-8 lg:right-8 z-20">
+			<div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20">
 				<LanguageSwitcher />
 			</div>
 
-			<header className="mb-6 sm:mb-8 md:mb-10 text-center">
-				<motion.div
-					initial={{ opacity: 0, y: 10 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.6 }}
-					className="space-y-4 sm:space-y-6"
-				>
-					<Image
-						src={photo}
-						alt="Caio de Camargo's Profile Photo"
-						width={140}
-						height={140}
-						className="mx-auto h-[100px] w-[100px] sm:h-[120px] sm:w-[120px] md:h-[140px] md:w-[140px] rounded-full border-[3px] border-cardBorder bg-cardBorder object-cover object-[60%_40%] shadow-[0_4px_15px_rgba(0,0,0,0.2),0_0_20px_rgba(139,92,246,0.1)]"
-						priority
-						unoptimized
-						onError={(e) => {
-							console.error('Image failed to load:', e);
-						}}
-					/>
+			<header className="mb-8 sm:mb-10 text-center pt-6">
+				<HeroBlurReveal delay={0.04} className="space-y-4 sm:space-y-6">
+					<div className="relative mx-auto h-[104px] w-[104px] sm:h-[124px] sm:w-[124px] md:h-[140px] md:w-[140px]">
+						<div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-[#9E3FFD] via-[#7B46FF] to-[#1EE6B4] opacity-70 blur-sm" />
+						<Image
+							src={photo}
+							alt="Caio de Camargo's Profile Photo"
+							width={140}
+							height={140}
+							className="relative h-full w-full rounded-full border-2 border-[#0b0b10] object-cover object-[60%_40%] shadow-2xl"
+							priority
+							unoptimized
+						/>
+					</div>
 					<div className="space-y-3 sm:space-y-4">
-						<h1 className="bg-gradient-to-tr from-white via-indigo-100 to-indigo-200 bg-clip-text text-2xl font-bold tracking-[-0.03em] text-transparent sm:text-3xl md:text-5xl lg:text-[3.5rem] sm:leading-tight">
-							{t('hero.title')}
+						<h1 className="bg-gradient-to-tr from-white via-purple-100 to-white bg-clip-text text-2xl font-bold tracking-[-0.035em] text-transparent sm:text-3xl md:text-5xl sm:leading-[1.08] text-balance">
+							{t("hero.title")}
 						</h1>
-						<p className="mx-auto max-w-[520px] text-balance text-sm sm:text-base md:text-lg font-normal leading-relaxed text-muted px-2 sm:px-4">
-							{t('hero.subtitle')}
+						<p className="mx-auto max-w-[520px] text-balance text-sm sm:text-base md:text-lg font-light leading-relaxed text-zinc-400 px-2 sm:px-4">
+							{t("hero.subtitle")}
 						</p>
 					</div>
-				</motion.div>
+				</HeroBlurReveal>
 			</header>
 
-			{/* Main cards section with optimized spacing */}
-			<section className="mb-6 sm:mb-8 md:mb-10">
-				<motion.div variants={listVariants} initial="hidden" animate="show" className="space-y-4 sm:space-y-5 md:space-y-6">
-					{/* 1) Strategy & Consultation first */}
-					<Card
-						className="group cursor-pointer overflow-hidden border-cardBorder bg-gradient-to-tr from-card/95 to-black/70 hover:from-primary/15 hover:to-black/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/30"
-						onClick={() => setIsLeadModalOpen(true)}
-					>
-						<motion.div variants={itemVariants} className="p-6 sm:p-7 md:p-8">
-							<CardContent className="p-0 space-y-4">
-								{/* Botão estilo "QUERO TER UMA MÁQUINA MILIONÁRIA" */}
-								<NeuralButton icon={<BrainIcon size={18} />}>
-									{t('cards.strategyConsultation.title')}
-								</NeuralButton>
-
-								{/* Descrição */}
-								<p className="text-sm sm:text-base text-muted leading-relaxed text-center">
-									{t('cards.strategyConsultation.description')}
+			{/* Main cards section */}
+			<section className="mb-6 sm:mb-8 space-y-4 sm:space-y-5">
+				<HeroBlurReveal delay={0.14}>
+					<RaritySpotlightCard withGrid active className="group hover:-translate-y-1">
+						<a href={`/${locale}#book-call`} className="block p-6 sm:p-7 md:p-8">
+							<div className="space-y-4">
+								<div className="flex items-center justify-between gap-4">
+									<span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#1EE6B4] bg-[#1EE6B4]/10 border border-[#1EE6B4]/25 px-3 py-1 rounded-full">
+										01 // AUDIT
+									</span>
+									<span className="w-9 h-9 rounded-full bg-[#9E3FFD] text-white grid place-items-center transition-transform duration-300 group-hover:-rotate-45 shadow-[0_0_20px_rgba(158,63,253,0.6)]">
+										<ArrowRight className="w-4 h-4 stroke-[2.4]" />
+									</span>
+								</div>
+								<h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+									{t("cards.strategyConsultation.title")}
+								</h2>
+								<p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-light">
+									{t("cards.strategyConsultation.description")}
 								</p>
-							</CardContent>
-						</motion.div>
-					</Card>
+							</div>
+						</a>
+					</RaritySpotlightCard>
+				</HeroBlurReveal>
 
-					{/* 2) Rarity Agency second */}
-					<Card className="group overflow-hidden border-cardBorder bg-gradient-to-tr from-card/95 to-black/70 hover:from-primary/15 hover:to-black/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/30">
-						<motion.div variants={itemVariants}>
-							<a href="https://rarityagency.io" className="block p-6 sm:p-7 md:p-8">
-								<CardContent className="p-0 space-y-4">
-									{/* Botão estilo "QUERO TER UMA MÁQUINA MILIONÁRIA" */}
-									<NeuralButton icon={<PhoneChartIcon size={18} />}>
-										{t('cards.rarityAgency.title')}
-									</NeuralButton>
-
-									{/* Descrição */}
-									<p className="text-sm sm:text-base text-muted leading-relaxed text-center">
-										{t('cards.rarityAgency.description')}
-									</p>
-								</CardContent>
-							</a>
-						</motion.div>
-					</Card>
-
-
-
-				</motion.div>
+				<HeroBlurReveal delay={0.22}>
+					<RaritySpotlightCard withGrid className="group hover:-translate-y-1">
+						<a
+							href="https://rarityagency.io"
+							className="block p-6 sm:p-7 md:p-8"
+						>
+							<div className="space-y-4">
+								<div className="flex items-center justify-between gap-4">
+									<span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-300 bg-white/[0.05] border border-white/[0.1] px-3 py-1 rounded-full">
+										02 // AGENCY
+									</span>
+									<span className="w-9 h-9 rounded-full bg-white/[0.08] text-zinc-200 grid place-items-center transition-all duration-300 group-hover:bg-[#9E3FFD]/25 group-hover:text-[#1EE6B4]">
+										<ArrowUpRight className="w-4 h-4 stroke-[2.2]" />
+									</span>
+								</div>
+								<h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
+									{t("cards.rarityAgency.title")}
+								</h2>
+								<p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-light">
+									{t("cards.rarityAgency.description")}
+								</p>
+							</div>
+						</a>
+					</RaritySpotlightCard>
+				</HeroBlurReveal>
 			</section>
 
-			{/* Value proposition section with reduced spacing */}
-			<section className="mb-6 sm:mb-8 md:mb-10 rounded-xl border border-cardBorder bg-gradient-to-tr from-card/95 to-black/70 p-6 sm:p-7 md:p-8 text-center backdrop-blur-sm">
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.6, delay: 0.2 }}
-					className="space-y-4"
-				>
-					<p className="mx-auto max-w-[500px] text-balance text-sm sm:text-base font-medium text-muted leading-relaxed">
-						{t('valueProposition.description')}
+			{/* Value proposition */}
+			<HeroBlurReveal delay={0.3}>
+				<section className="mb-8 rounded-2xl border border-white/[0.08] bg-[#11101a]/80 p-6 sm:p-7 text-center backdrop-blur-xl">
+					<p className="mx-auto max-w-[500px] text-balance text-sm sm:text-base font-light text-zinc-300 leading-relaxed">
+						{t("valueProposition.description")}
 					</p>
-				</motion.div>
-			</section>
+				</section>
+			</HeroBlurReveal>
 
 			{/* Footer with social media icons */}
 			<footer className="pb-4 sm:pb-5 text-center">
-				<div className="mb-3 flex items-center justify-center gap-4 sm:gap-5 md:gap-6 text-muted">
-					<a href="https://www.linkedin.com/in/caiodecamargo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="hover:text-white transition-colors">
+				<div className="mb-3 flex items-center justify-center gap-5 text-zinc-400">
+					<a
+						href="https://www.linkedin.com/in/caiodecamargo/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="LinkedIn Profile"
+						className="hover:text-[#1EE6B4] transition-colors"
+					>
 						<LinkedInLogo size={20} className="sm:w-5 sm:h-5 md:w-6 md:h-6" />
 					</a>
-					<a href="https://www.instagram.com/caiodcamargo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" className="hover:text-white transition-colors">
+					<a
+						href="https://www.instagram.com/caiodcamargo/"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Instagram Profile"
+						className="hover:text-[#1EE6B4] transition-colors"
+					>
 						<InstagramLogo size={20} className="sm:w-5 sm:h-5 md:w-6 md:h-6" />
 					</a>
-					<a href="https://x.com/caiodcamargo" target="_blank" rel="noopener noreferrer" aria-label="X/Twitter Profile" className="hover:text-white transition-colors">
+					<a
+						href="https://x.com/caiodcamargo"
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="X/Twitter Profile"
+						className="hover:text-[#1EE6B4] transition-colors"
+					>
 						<XLogo size={20} className="sm:w-5 sm:h-5 md:w-6 md:h-6" />
 					</a>
 				</div>
-				<p className="text-xs sm:text-sm text-muted">{t('footer.copyright')}</p>
+				<p className="text-xs sm:text-sm text-zinc-500">{t("footer.copyright")}</p>
 			</footer>
-
-			{/* Lead Capture Modal */}
-			<LeadCaptureModal
-				isOpen={isLeadModalOpen}
-				onClose={() => setIsLeadModalOpen(false)}
-			/>
 		</main>
 	);
 }

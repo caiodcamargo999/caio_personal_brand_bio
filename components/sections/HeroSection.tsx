@@ -1,30 +1,34 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n";
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { TextureButton } from "@/components/ui/texture-button";
-import { LeadCaptureModal } from "@/components/LeadCaptureModal";
+import React, { useEffect } from "react";
 import { Typewriter } from "@/components/ui/typewriter";
 import { InteractiveMarquee } from "@/components/ui/interactive-marquee";
 import { BackgroundImageTexture } from "@/components/ui/bg-image-texture";
 import {
-  GoogleAds,
-} from "@aliimam/logos";
+  ActionPillButton,
+  GhostPillButton,
+  HeroBlurReveal,
+} from "@/components/motion/rarity-motion-suite";
+import { GoogleAds } from "@aliimam/logos";
 import { SiTiktok, SiMeta } from "react-icons/si";
 
 export function HeroSection() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-
-
   const { t } = useI18n();
+
+  const scrollToCalendar = (e?: React.MouseEvent<HTMLElement>) => {
+    e?.preventDefault();
+    const calendarEl = document.getElementById("book-call");
+    if (calendarEl) {
+      calendarEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        setIsModalOpen(true);
+        scrollToCalendar();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -33,136 +37,135 @@ export function HeroSection() {
 
   return (
     <section className="relative w-full overflow-hidden">
-      {/* Darkroom Ambient Background Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] sm:w-[850px] sm:h-[500px] bg-gradient-to-b from-[#ff4b17]/10 via-[#ff4b17]/[0.03] to-transparent blur-[140px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute top-1/3 left-1/3 w-[400px] h-[400px] bg-purple-600/[0.05] blur-[120px] rounded-full pointer-events-none -z-10" />
+      {/* Cohesive Rarity Obsidian Ambient Halos */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[360px] sm:w-[900px] sm:h-[520px] bg-gradient-to-b from-[#9E3FFD]/[0.18] via-[#7B46FF]/[0.07] to-transparent blur-[140px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-1/4 w-[380px] h-[380px] bg-[#1EE6B4]/[0.06] blur-[130px] rounded-full pointer-events-none -z-10" />
 
-      <BackgroundImageTexture variant="grid-noise" opacity={0.35} className="relative w-full my-2 sm:my-4 lg:my-6 flex flex-col items-center justify-center pt-24 sm:pt-28 lg:pt-36 pb-8 sm:pb-12 px-0">
-        <div className="flex flex-col items-center justify-center gap-8 sm:gap-10 lg:gap-14 w-full max-w-[100vw] px-4 sm:px-6 lg:px-32">
-          
+      <BackgroundImageTexture
+        variant="grid-noise"
+        opacity={0.3}
+        className="relative w-full flex flex-col items-center justify-center pt-24 sm:pt-32 lg:pt-40 pb-12 sm:pb-16 px-0"
+      >
+        <div className="flex flex-col items-center justify-center gap-7 sm:gap-9 lg:gap-11 w-full max-w-6xl mx-auto px-6 min-w-0">
           {/* Top Monospace Technical Tag */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center justify-center w-full px-2"
-          >
-            <span className="font-mono text-[9.5px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.22em] text-zinc-300 bg-white/[0.04] border border-white/[0.1] px-3 sm:px-4 py-1 sm:py-1.5 rounded-full backdrop-blur-md shadow-inner text-center whitespace-nowrap">
+          <HeroBlurReveal delay={0.02} className="w-full flex items-center justify-center">
+            <span className="font-mono text-[9.5px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-zinc-300 bg-[#141320]/80 border border-[#9E3FFD]/25 px-3.5 sm:px-4 py-1.5 rounded-full backdrop-blur-md shadow-[0_0_24px_rgba(158,63,253,0.14)] text-center max-w-full whitespace-nowrap">
               [ GROWTH ARCHITECT // PAID MEDIA // AI ]
             </span>
-          </motion.div>
+          </HeroBlurReveal>
 
-          {/* Main Display Headline */}
-          <div className="flex flex-col gap-3 sm:gap-5 items-center text-center w-full max-w-5xl">
-            <motion.span
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-semibold text-center leading-[1.12] sm:leading-[1.08] tracking-tight text-white"
-            >
-              {t('hero.helpsBusinesses')}
-            </motion.span>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.6 }}
-              className="flex flex-wrap relative px-3 sm:px-6 md:px-8 bg-gradient-to-r from-zinc-900 via-[#141414] to-zinc-900 text-white border border-white/[0.12] rounded-xl text-xl sm:text-4xl md:text-5xl lg:text-7xl py-2 sm:py-3 items-center justify-center text-center font-black shadow-2xl shadow-black/80 leading-tight max-w-[95vw] sm:max-w-full"
-            >
-              <Typewriter 
-                words={t('hero.words') as string[]}
-                delayBetweenWords={2500}
-              />
-            </motion.div>
+          {/* Main Display Headline — Properly Wrapped & Centered */}
+          <div className="flex flex-col gap-2 sm:gap-3 items-center text-center w-full max-w-[350px] sm:max-w-4xl mx-auto">
+            <HeroBlurReveal delay={0.08} className="w-full">
+              <h1 className="text-[30px] sm:text-5xl md:text-6xl lg:text-[72px] font-bold text-center leading-[1.08] tracking-[-0.036em] text-white text-balance">
+                {t("hero.helpsBusinesses")}
+              </h1>
+            </HeroBlurReveal>
+
+            <HeroBlurReveal delay={0.14} className="w-full flex justify-center">
+              <div className="w-full min-h-[2.3em] sm:min-h-[1.22em] flex items-center justify-center text-center text-[28px] sm:text-5xl md:text-6xl lg:text-[72px] font-extrabold tracking-[-0.036em] leading-[1.1] text-balance">
+                <Typewriter
+                  words={t("hero.words") as string[]}
+                  speed={75}
+                  delayBetweenWords={2400}
+                  className="bg-gradient-to-r from-[#F5ECFF] via-[#C084FC] to-[#1EE6B4] bg-clip-text text-transparent"
+                />
+              </div>
+            </HeroBlurReveal>
           </div>
 
-          {/* Subheadline Narrative */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="flex flex-col gap-4 sm:gap-6 items-center justify-center w-full max-w-2xl text-center mx-auto px-4"
+          {/* Subheadline Narrative & CTAs — Generous Mobile Whitespace */}
+          <HeroBlurReveal
+            delay={0.22}
+            className="flex flex-col gap-7 sm:gap-8 items-center justify-center w-full max-w-[340px] sm:max-w-2xl text-center mx-auto"
           >
-            <p className="text-sm sm:text-base lg:text-lg font-normal leading-relaxed sm:leading-loose text-zinc-300 text-center">
-              <span className="font-mono text-zinc-200 bg-white/[0.08] border border-white/[0.12] rounded px-2 py-0.5 text-xs sm:text-sm mr-1.5 inline-block">
-                [ caio de camargo ]
+            <p className="text-[15px] sm:text-[17px] lg:text-[18px] font-normal leading-[1.72] sm:leading-[1.78] text-zinc-400 text-center text-balance">
+              {t("hero.subheadline.prefix")}
+              <span className="text-white font-medium">
+                {t("hero.subheadline.role")}
               </span>
-              {t('hero.subheadline.prefix')}
-              <span className="text-white font-medium bg-white/[0.08] border border-white/[0.1] px-1.5 py-0.5 rounded mx-0.5 inline">
-                {t('hero.subheadline.role')}
+              {t("hero.subheadline.middle")}
+              <span className="text-white font-medium">
+                {t("hero.subheadline.skill1")}
               </span>
-              {t('hero.subheadline.middle')}
-              <span className="text-white font-medium bg-white/[0.08] border border-white/[0.1] px-1.5 py-0.5 rounded mx-0.5 inline">
-                {t('hero.subheadline.skill1')}
+              {t("hero.subheadline.comma1")}
+              <span className="text-white font-medium">
+                {t("hero.subheadline.skill2")}
               </span>
-              {t('hero.subheadline.comma1')}
-              <span className="text-white font-medium bg-white/[0.08] border border-white/[0.1] px-1.5 py-0.5 rounded mx-0.5 inline">
-                {t('hero.subheadline.skill2')}
+              {t("hero.subheadline.comma2")}
+              <span className="text-[#E9D5FF] font-semibold">
+                {t("hero.subheadline.skill3")}
               </span>
-              {t('hero.subheadline.comma2')}
-              <span className="text-white font-medium bg-white/[0.08] border border-white/[0.1] px-1.5 py-0.5 rounded mx-0.5 inline">
-                {t('hero.subheadline.skill3')}
-              </span>
-              {t('hero.subheadline.suffix')}
+              {t("hero.subheadline.suffix")}
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-center justify-center mt-3 sm:mt-6 w-full px-2 sm:px-0">
-              <TextureButton
-                variant="primary"
+            {/* Signature Magnetic Action Pills — Centered & Collision-Free */}
+            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 items-center justify-center w-full pt-1">
+              <ActionPillButton
+                href="#book-call"
+                onClick={scrollToCalendar}
                 size="lg"
-                className="w-full sm:w-auto min-w-[220px] shadow-xl shadow-white/5"
-                onClick={() => setIsModalOpen(true)}
+                shortcut="⌘K"
+                className="w-full max-w-[310px] sm:max-w-none sm:w-auto sm:min-w-[230px]"
               >
-                {t('hero.bookCall')} <span className="text-xs opacity-60 ml-2 hidden sm:inline-block font-mono">⌘K</span>
-              </TextureButton>
-              <TextureButton
-                variant="secondary"
+                {t("hero.bookCall")}
+              </ActionPillButton>
+
+              <GhostPillButton
+                href="https://rarityagency.io"
                 size="lg"
-                className="w-full sm:w-auto min-w-[220px] border border-white/[0.12] hover:border-white/30"
-                onClick={() => window.open('https://rarityagency.io', '_blank')}
+                className="w-full max-w-[310px] sm:max-w-none sm:w-auto sm:min-w-[210px]"
               >
-                {t('hero.seeWork')}
-              </TextureButton>
+                {t("hero.seeWork")}
+              </GhostPillButton>
             </div>
 
-            {/* Availability Indicator */}
-            <div className="flex items-center justify-center gap-2 mt-4 max-w-md mx-auto text-center px-2">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            {/* Availability Statement — Clean Centered Inline Dot */}
+            <p className="text-zinc-400 font-mono text-[10.5px] sm:text-xs tracking-[0.08em] uppercase leading-[1.65] text-center max-w-[310px] sm:max-w-xl text-balance pt-1">
+              <span className="relative inline-flex h-2 w-2 mr-2 align-[1px]">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1EE6B4] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1EE6B4] shadow-[0_0_8px_#1EE6B4]"></span>
               </span>
-              <p className="text-zinc-400 font-mono text-[10.5px] sm:text-xs tracking-wider uppercase leading-tight text-center">
-                {t('hero.openForProjects')}
-              </p>
-            </div>
-          </motion.div>
+              {t("hero.openForProjects")}
+            </p>
+          </HeroBlurReveal>
 
-          {/* Marquee Ticker: Ads Platforms in Dark Glass Pills */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="w-full max-w-[100vw] sm:max-w-5xl flex flex-col items-center mt-6 sm:mt-8 px-2 sm:px-0"
+          {/* Marquee Ticker: Ads Platforms in Obsidian Glass Pills with Edge Fade Mask */}
+          <HeroBlurReveal
+            delay={0.32}
+            className="w-full max-w-4xl min-w-0 overflow-hidden flex flex-col items-center mt-3 sm:mt-5"
           >
-            <InteractiveMarquee speed={70} className="py-2">
-              <div className="flex items-center gap-3 bg-[#111111]/80 hover:bg-[#161616] border border-white/[0.08] hover:border-white/20 transition-all rounded-2xl py-3 px-6 text-zinc-200 mx-3 shadow-lg shadow-black/60">
-                <GoogleAds className="h-[28px] sm:h-[34px] w-auto shrink-0" />
-                <span className="text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap text-white">Google Ads</span>
-              </div>
-              <div className="flex items-center gap-3 bg-[#111111]/80 hover:bg-[#161616] border border-white/[0.08] hover:border-white/20 transition-all rounded-2xl py-3 px-6 text-zinc-200 mx-3 shadow-lg shadow-black/60">
-                <SiMeta size={28} className="text-[#0668E1] shrink-0" />
-                <span className="text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap text-white">Meta Ads</span>
-              </div>
-              <div className="flex items-center gap-3 bg-[#111111]/80 hover:bg-[#161616] border border-white/[0.08] hover:border-white/20 transition-all rounded-2xl py-3 px-6 text-zinc-200 mx-3 shadow-lg shadow-black/60">
-                <SiTiktok size={28} className="text-white shrink-0" style={{ filter: "drop-shadow(2px 2px 0 #FE2C55) drop-shadow(-2px -2px 0 #25F4EE)" }} />
-                <span className="text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap text-white">TikTok Ads</span>
-              </div>
-            </InteractiveMarquee>
-          </motion.div>
-
+            <div className="w-full marquee-mask">
+              <InteractiveMarquee speed={65} className="py-2">
+                <div className="flex items-center gap-2.5 sm:gap-3 bg-[#12111d]/85 hover:bg-[#191729] border border-white/[0.08] hover:border-[#9E3FFD]/40 transition-all duration-300 hover:-translate-y-0.5 rounded-2xl py-2.5 px-5 sm:py-3 sm:px-6 text-zinc-200 mx-2.5 sm:mx-3 shadow-lg shadow-black/70">
+                  <GoogleAds className="h-[22px] sm:h-[28px] w-auto shrink-0" />
+                  <span className="text-sm sm:text-base font-semibold tracking-tight whitespace-nowrap text-white">
+                    Google Ads
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5 sm:gap-3 bg-[#12111d]/85 hover:bg-[#191729] border border-white/[0.08] hover:border-[#9E3FFD]/40 transition-all duration-300 hover:-translate-y-0.5 rounded-2xl py-2.5 px-5 sm:py-3 sm:px-6 text-zinc-200 mx-2.5 sm:mx-3 shadow-lg shadow-black/70">
+                  <SiMeta size={22} className="text-[#0668E1] shrink-0 sm:w-[26px] sm:h-[26px]" />
+                  <span className="text-sm sm:text-base font-semibold tracking-tight whitespace-nowrap text-white">
+                    Meta Ads
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5 sm:gap-3 bg-[#12111d]/85 hover:bg-[#191729] border border-white/[0.08] hover:border-[#9E3FFD]/40 transition-all duration-300 hover:-translate-y-0.5 rounded-2xl py-2.5 px-5 sm:py-3 sm:px-6 text-zinc-200 mx-2.5 sm:mx-3 shadow-lg shadow-black/70">
+                  <SiTiktok
+                    size={22}
+                    className="text-white shrink-0 sm:w-[26px] sm:h-[26px]"
+                    style={{
+                      filter:
+                        "drop-shadow(2px 2px 0 #FE2C55) drop-shadow(-2px -2px 0 #25F4EE)",
+                    }}
+                  />
+                  <span className="text-sm sm:text-base font-semibold tracking-tight whitespace-nowrap text-white">
+                    TikTok Ads
+                  </span>
+                </div>
+              </InteractiveMarquee>
+            </div>
+          </HeroBlurReveal>
         </div>
-        <LeadCaptureModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       </BackgroundImageTexture>
     </section>
   );

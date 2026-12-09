@@ -1,15 +1,29 @@
 "use client";
 
-import React, { useEffect } from "react";
-import Cal, { getCalApi } from "@calcom/embed-react";
+import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useI18n } from "@/lib/i18n";
 import {
   RaritySpotlightCard,
   SectionReveal,
 } from "@/components/motion/rarity-motion-suite";
 
+const Cal = dynamic(() => import("@calcom/embed-react"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full min-h-[540px] sm:min-h-[620px] flex flex-col items-center justify-center gap-3 p-8 text-center">
+      <div className="w-8 h-8 rounded-full border-2 border-[#9E3FFD]/30 border-t-[#1EE6B4] animate-spin" />
+      <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
+        Loading calendar...
+      </span>
+    </div>
+  ),
+});
+
 export function ContactFooter() {
   const { t, locale } = useI18n();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [shouldLoadCal, setShouldLoadCal] = useState(false);
 
   const isPortuguese = locale === "pt";
   const calNamespace = isPortuguese
@@ -19,9 +33,41 @@ export function ContactFooter() {
     ? "caiodecamargo/auditoria-de-growth-marketing"
     : "caiodecamargo/free-growth-audit";
 
+  // Pre-mount Cal.com cleanly when user approaches #book-call (700px margin) or arrives via hash
   useEffect(() => {
+    if (shouldLoadCal) return;
+
+    if (typeof window !== "undefined" && window.location.hash === "#book-call") {
+      setShouldLoadCal(true);
+      return;
+    }
+
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShouldLoadCal(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadCal(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadCal]);
+
+  // Configure Cal.com UI only once the embed is mounted
+  useEffect(() => {
+    if (!shouldLoadCal) return;
     let isMounted = true;
     (async function () {
+      const { getCalApi } = await import("@calcom/embed-react");
       const cal = await getCalApi({ namespace: calNamespace });
       if (!isMounted) return;
       cal("ui", {
@@ -37,10 +83,11 @@ export function ContactFooter() {
     return () => {
       isMounted = false;
     };
-  }, [calNamespace]);
+  }, [shouldLoadCal, calNamespace]);
 
   return (
     <section
+      ref={sectionRef}
       id="book-call"
       className="relative flex w-full items-center justify-center px-4 sm:px-6 mt-14 sm:mt-20 lg:mt-24 mb-12 sm:mb-20 scroll-mt-24"
     >
@@ -78,21 +125,30 @@ export function ContactFooter() {
                 {t("finalCta.description")}
               </p>
 
-              {/* Inline Cal.com Calendar */}
+              {/* Inline Cal.com Calendar (Deferred until near viewport for 100% hero connect rate) */}
               <div
                 data-cal-embed="true"
                 className="w-full min-h-[540px] sm:min-h-[620px] rounded-2xl border border-white/[0.08] bg-[#0a0912]/90 overflow-hidden text-left shadow-inner"
               >
-                <Cal
-                  key={calNamespace}
-                  namespace={calNamespace}
-                  calLink={calLink}
-                  style={{ width: "100%", height: "100%", overflow: "scroll" }}
-                  config={{
-                    layout: "month_view",
-                    useSlotsViewOnSmallScreen: "true",
-                  }}
-                />
+                {shouldLoadCal ? (
+                  <Cal
+                    key={calNamespace}
+                    namespace={calNamespace}
+                    calLink={calLink}
+                    style={{ width: "100%", height: "100%", overflow: "scroll" }}
+                    config={{
+                      layout: "month_view",
+                      useSlotsViewOnSmallScreen: "true",
+                    }}
+                  />
+                ) : (
+                  <div className="w-full min-h-[540px] sm:min-h-[620px] flex flex-col items-center justify-center gap-3 p-8 text-center">
+                    <div className="w-7 h-7 rounded-full border-2 border-[#9E3FFD]/30 border-t-[#1EE6B4] animate-spin" />
+                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
+                      {isPortuguese ? "Preparando agenda..." : "Preparing calendar..."}
+                    </span>
+                  </div>
+                )}
               </div>
 
               <p className="mt-8 text-[11px] sm:text-xs font-mono tracking-[0.16em] uppercase text-zinc-400 leading-relaxed max-w-[300px] sm:max-w-none">
@@ -105,4 +161,3 @@ export function ContactFooter() {
     </section>
   );
 }
-

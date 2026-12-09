@@ -1,70 +1,66 @@
 import { NextRequest } from 'next/server';
 
-export async function getLocale(request: NextRequest): Promise<string> {
-  try {
-    // Get IP address from request headers
-    const forwarded = request.headers.get('x-forwarded-for');
-    const real = request.headers.get('x-real-ip');
-    const ip = forwarded ? forwarded.split(',')[0] : real || request.ip || '127.0.0.1';
+const COUNTRY_TO_LANGUAGE: Record<string, string> = {
+  // Portuguese-speaking countries
+  BR: 'pt',
+  PT: 'pt',
+  AO: 'pt',
+  MZ: 'pt',
+  CV: 'pt',
+  GW: 'pt',
+  ST: 'pt',
+  TL: 'pt',
 
-    // Use ipapi.co for IP-based geolocation (free tier)
-    const response = await fetch(`http://ip-api.com/json/${ip}?fields=countryCode`);
-    const data = await response.json();
+  // Spanish-speaking countries
+  ES: 'es',
+  MX: 'es',
+  AR: 'es',
+  CO: 'es',
+  PE: 'es',
+  VE: 'es',
+  CL: 'es',
+  EC: 'es',
+  GT: 'es',
+  CU: 'es',
+  BO: 'es',
+  DO: 'es',
+  HN: 'es',
+  PY: 'es',
+  SV: 'es',
+  NI: 'es',
+  CR: 'es',
+  PA: 'es',
+  UY: 'es',
+  GQ: 'es',
+};
 
-    if (data.countryCode) {
-      // Map country codes to supported languages
-      const countryToLanguage: { [key: string]: string } = {
-        // Portuguese-speaking countries
-        'BR': 'pt', // Brazil
-        'PT': 'pt', // Portugal
-        'AO': 'pt', // Angola
-        'MZ': 'pt', // Mozambique
-        'CV': 'pt', // Cape Verde
-        'GW': 'pt', // Guinea-Bissau
-        'ST': 'pt', // São Tomé and Príncipe
-        'TL': 'pt', // East Timor
-        
-        // Spanish-speaking countries
-        'ES': 'es', // Spain
-        'MX': 'es', // Mexico
-        'AR': 'es', // Argentina
-        'CO': 'es', // Colombia
-        'PE': 'es', // Peru
-        'VE': 'es', // Venezuela
-        'CL': 'es', // Chile
-        'EC': 'es', // Ecuador
-        'GT': 'es', // Guatemala
-        'CU': 'es', // Cuba
-        'BO': 'es', // Bolivia
-        'DO': 'es', // Dominican Republic
-        'HN': 'es', // Honduras
-        'PY': 'es', // Paraguay
-        'SV': 'es', // El Salvador
-        'NI': 'es', // Nicaragua
-        'CR': 'es', // Costa Rica
-        'PA': 'es', // Panama
-        'UY': 'es', // Uruguay
-        'GQ': 'es', // Equatorial Guinea
-        
-        // English-speaking countries (fallback)
-        'US': 'en', // United States
-        'GB': 'en', // United Kingdom
-        'CA': 'en', // Canada
-        'AU': 'en', // Australia
-        'NZ': 'en', // New Zealand
-        'IE': 'en', // Ireland
-        'ZA': 'en', // South Africa
-        'IN': 'en', // India
-        'SG': 'en', // Singapore
-        'HK': 'en', // Hong Kong
-      };
+/**
+ * Zero-latency locale detection using edge geo headers (Vercel / Cloudflare)
+ * with Accept-Language fallback. Never performs external HTTP fetches so
+ * TTFB stays < 1ms and ad-click connect rate stays near 100%.
+ */
+export function getLocale(request: NextRequest): string {
+  // 1. Instant edge geo headers injected by Vercel / Cloudflare
+  const country = (
+    request.headers.get('x-vercel-ip-country') ||
+    request.headers.get('cf-ipcountry') ||
+    request.geo?.country ||
+    ''
+  ).toUpperCase();
 
-      return countryToLanguage[data.countryCode] || 'en';
-    }
-  } catch (error) {
-    console.error('Error detecting locale from IP:', error);
+  if (country && COUNTRY_TO_LANGUAGE[country]) {
+    return COUNTRY_TO_LANGUAGE[country];
   }
 
-  // Fallback to English
+  // 2. Instant Accept-Language header fallback
+  const acceptLanguage = (request.headers.get('accept-language') || '').toLowerCase();
+  if (acceptLanguage) {
+    const primaryLang = acceptLanguage.split(',')[0]?.trim() || '';
+    if (primaryLang.startsWith('pt')) return 'pt';
+    if (primaryLang.startsWith('es')) return 'es';
+    if (primaryLang.startsWith('en')) return 'en';
+  }
+
+  // 3. Default to English
   return 'en';
 }

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Inter, JetBrains_Mono } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
 	title: "Caio de Camargo | Scale Your Business",
@@ -67,12 +67,10 @@ export const metadata: Metadata = {
 			"en": "https://caiodcamargo.com/en",
 			"pt": "https://caiodcamargo.com/pt",
 			"es": "https://caiodcamargo.com/es",
+			"x-default": "https://caiodcamargo.com/en",
 		},
 	},
 	metadataBase: new URL("https://caiodcamargo.com"),
-	verification: {
-		google: "your-google-verification-code", // Add your Google Search Console verification code
-	},
 };
 
 export default function RootLayout({

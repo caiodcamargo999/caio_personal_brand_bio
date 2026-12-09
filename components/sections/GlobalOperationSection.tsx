@@ -105,12 +105,13 @@ export function GlobalOperationSection() {
             >
               <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[540px]">
                 <Image
-                  src="/images/caio-arms-crossed-nobg.png?v=1"
-                  alt="Caio de Camargo"
+                  src="/images/caio-arms-crossed-nobg.png"
+                  alt="Caio de Camargo — Growth Architect and Founder of Rarity Agency"
                   fill
                   className="object-contain object-bottom lg:object-right-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,0.95)]"
                   sizes="(max-width: 1024px) 100vw, 45vw"
-                  priority
+                  loading="lazy"
+                  quality={75}
                 />
               </div>
               {/* Subtle bottom vignette to blend portrait cleanly into card edge */}

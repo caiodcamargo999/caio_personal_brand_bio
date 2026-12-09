@@ -10,8 +10,28 @@ import {
   GhostPillButton,
   HeroBlurReveal,
 } from "@/components/motion/rarity-motion-suite";
-import { GoogleAds } from "@aliimam/logos";
 import { SiTiktok, SiMeta } from "react-icons/si";
+
+function GoogleAdsLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 192 192"
+      aria-hidden="true"
+      className={className}
+      fill="none"
+    >
+      <path
+        d="M12.7 136.6 68.4 40.1a22.5 22.5 0 0 1 38.97 22.5L51.67 159.1a22.5 22.5 0 1 1-38.97-22.5Z"
+        fill="#FBBC04"
+      />
+      <path
+        d="M179.3 136.6 123.6 40.1a22.5 22.5 0 0 0-38.97 22.5l55.7 96.5a22.5 22.5 0 1 0 38.97-22.5Z"
+        fill="#4285F4"
+      />
+      <circle cx="32.2" cy="147.8" r="22.5" fill="#34A853" />
+    </svg>
+  );
+}
 
 export function HeroSection() {
   const { t } = useI18n();
@@ -138,7 +158,7 @@ export function HeroSection() {
             <div className="w-full marquee-mask">
               <InteractiveMarquee speed={65} className="py-2">
                 <div className="flex items-center gap-2.5 sm:gap-3 bg-[#12111d]/85 hover:bg-[#191729] border border-white/[0.08] hover:border-[#9E3FFD]/40 transition-all duration-300 hover:-translate-y-0.5 rounded-2xl py-2.5 px-5 sm:py-3 sm:px-6 text-zinc-200 mx-2.5 sm:mx-3 shadow-lg shadow-black/70">
-                  <GoogleAds className="h-[22px] sm:h-[28px] w-auto shrink-0" />
+                  <GoogleAdsLogo className="h-[22px] w-[22px] sm:h-[28px] sm:w-[28px] shrink-0" />
                   <span className="text-sm sm:text-base font-semibold tracking-tight whitespace-nowrap text-white">
                     Google Ads
                   </span>

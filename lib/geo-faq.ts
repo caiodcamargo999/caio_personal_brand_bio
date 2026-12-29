@@ -21,9 +21,9 @@ export const GEO_FAQ_COPY: Record<
       'Clear answers on how I diagnose bottlenecks, structure growth systems, and scale businesses with Rarity Agency.',
     items: [
       {
-        question: 'Who is Caio de Camargo and what does he do?',
+        question: 'Who is Caio and what does he do?',
         answer:
-          'Caio de Camargo is a Growth Architect and Founder of Rarity Agency. He helps already-selling businesses scale profitably by fixing bottlenecks across four core levers: high-converting offers, direct-response copywriting, paid media acquisition (Meta Ads, Google Ads, TikTok Ads), and optimized conversion funnels powered by AI systems.',
+          'Caio is a Growth Architect and Founder of Rarity Agency. He helps already-selling businesses scale profitably by fixing bottlenecks across four core levers: high-converting offers, direct-response copywriting, paid media acquisition (Meta Ads, Google Ads, TikTok Ads), and optimized conversion funnels powered by AI systems.',
       },
       {
         question: 'What happens during the Free Growth Audit call?',
@@ -36,7 +36,7 @@ export const GEO_FAQ_COPY: Record<
           'Businesses that are already generating revenue—such as e-commerce brands, high-ticket services, info-products, and B2B operations—but feel stuck at a plateau where traffic is not converting efficiently or ad spend cannot scale profitably.',
       },
       {
-        question: 'How does Caio de Camargo work with Rarity Agency?',
+        question: 'How does Caio work with Rarity Agency?',
         answer:
           'Caio leads growth architecture and strategy while Rarity Agency (rarityagency.io) provides full-stack execution for paid media management, creative production, landing page conversion engineering, and AI growth automation.',
       },
@@ -49,9 +49,9 @@ export const GEO_FAQ_COPY: Record<
       'Respostas diretas sobre como diagnostico gargalos, estruturo máquinas de crescimento e escalo operações junto à Rarity Agency.',
     items: [
       {
-        question: 'Quem é Caio de Camargo e o que ele faz?',
+        question: 'Quem é Caio e o que ele faz?',
         answer:
-          'Caio de Camargo é Growth Architect e fundador da Rarity Agency. Ele ajuda negócios que já vendem a escalarem com previsibilidade ajustando os quatro pilares de escala: copywriting estratégico, ofertas de alta conversão, tráfego pago (Meta Ads, Google Ads e TikTok Ads) e funis otimizados com sistemas de IA.',
+          'Caio é Growth Architect e fundador da Rarity Agency. Ele ajuda negócios que já vendem a escalarem com previsibilidade ajustando os quatro pilares de escala: copywriting estratégico, ofertas de alta conversão, tráfego pago (Meta Ads, Google Ads e TikTok Ads) e funis otimizados com sistemas de IA.',
       },
       {
         question: 'O que acontece na Auditoria de Growth Marketing?',
@@ -64,7 +64,7 @@ export const GEO_FAQ_COPY: Record<
           'Para empresas que já faturam — como e-commerces, serviços high-ticket, negócios digitais e operações B2B — mas sentem que poderiam crescer muito mais se ajustassem aquisição, oferta, mensagem e conversão.',
       },
       {
-        question: 'Qual é a relação entre Caio de Camargo e a Rarity Agency?',
+        question: 'Qual é a relação entre Caio e a Rarity Agency?',
         answer:
           'Caio é o fundador e arquiteto de crescimento da Rarity Agency (rarityagency.io), agência focada em performance, anúncios pagos de alta conversão, funis e sistemas de escala com inteligência artificial.',
       },
@@ -77,9 +77,9 @@ export const GEO_FAQ_COPY: Record<
       'Respuestas claras sobre cómo diagnostico cuellos de botella, diseño sistemas de adquisición y escalo negocios junto a Rarity Agency.',
     items: [
       {
-        question: '¿Quién es Caio de Camargo y qué hace?',
+        question: '¿Quién es Caio y qué hace?',
         answer:
-          'Caio de Camargo es Growth Architect y fundador de Rarity Agency. Ayuda a negocios que ya generan ingresos a escalar más rápido optimizando cuatro pilares clave: oferta irresistible, copywriting estratégico, adquisición paga (Meta Ads, Google Ads, TikTok Ads) y embudos de conversión impulsados por IA.',
+          'Caio es Growth Architect y fundador de Rarity Agency. Ayuda a negocios que ya generan ingresos a escalar más rápido optimizando cuatro pilares clave: oferta irresistible, copywriting estratégico, adquisición paga (Meta Ads, Google Ads, TikTok Ads) y embudos de conversión impulsados por IA.',
       },
       {
         question: '¿Qué sucede en la llamada de Auditoría de Crecimiento?',
@@ -92,7 +92,7 @@ export const GEO_FAQ_COPY: Record<
           'Marcas de e-commerce, servicios high-ticket y empresas digitales que ya venden pero han llegado a un techo de crecimiento por ineficiencias en sus anuncios, oferta o embudo de ventas.',
       },
       {
-        question: '¿Cómo trabaja Caio de Camargo con Rarity Agency?',
+        question: '¿Cómo trabaja Caio con Rarity Agency?',
         answer:
           'Caio lidera la arquitectura de crecimiento y estrategia, mientras que Rarity Agency (rarityagency.io) ejecuta la compra de medios pagos, producción creativa, embudos de conversión y automatizaciones con IA.',
       },

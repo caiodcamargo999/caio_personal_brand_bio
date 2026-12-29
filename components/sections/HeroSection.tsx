@@ -120,7 +120,7 @@ export function HeroSection() {
             </p>
 
             {/* Signature Magnetic Action Pills — Centered & Collision-Free */}
-            <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 items-center justify-center w-full pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 sm:gap-4 items-center justify-center w-full pt-1">
               <ActionPillButton
                 href="#book-call"
                 onClick={scrollToCalendar}
@@ -138,6 +138,17 @@ export function HeroSection() {
               >
                 {t("hero.seeWork")}
               </GhostPillButton>
+
+              {/* The AI Ad Desk offer: full row below the two main buttons */}
+              <div className="w-full flex justify-center">
+                <GhostPillButton
+                  href="https://aiaddesk.caiodcamargo.com"
+                  size="lg"
+                  className="w-full max-w-[310px] max-[360px]:text-[13px] max-[360px]:pl-4 sm:max-w-none sm:w-auto sm:min-w-[210px]"
+                >
+                  {t("hero.aiAdDesk")}
+                </GhostPillButton>
+              </div>
             </div>
 
             {/* Availability Statement — Clean Centered Inline Dot */}
